@@ -9,16 +9,27 @@ c.fillRect(0, 0, canvas.width, canvas.height);
 
 // Class Definitions
 class Sprite{
-    constructor({position, velocity, size}){
+    constructor({position, velocity, size, color}){
         this.position = position;
         this.velocity = velocity;
         this.size = size;
         this.lastKey;
+        this.attackBox = {
+            position: this.position,
+            width: 100,
+            height: 50
+        }
+        this.color = color;
     }
     
     draw(){
-        c.fillStyle = 'red'
+        // Character box
+        c.fillStyle = this.color;
         c.fillRect(this.position.x, this.position.y, this.size.width, this.size.height);
+        
+        // Attack box
+        c.fillStyle = 'green';
+        c.fillRect(this.attackBox.position.x, this.attackBox.position.y, this.attackBox.width, this.attackBox.height);
     }
     
     update(){
@@ -39,7 +50,7 @@ class Sprite{
 
 // Variables
 const physics = {
-    gravity: 0.2
+    gravity: 0.7
 }
 
 const keys = {
@@ -72,7 +83,8 @@ const player = new Sprite({
     size: {
         width: 50,
         height: 150
-    }
+    },
+    color: 'red'
 })
 const enemy = new Sprite({
     position: {
@@ -86,7 +98,8 @@ const enemy = new Sprite({
     size: {
         width: 50,
         height: 150
-    }
+    },
+    color: 'blue'
 })
 
 // Start the game logic from here
@@ -134,7 +147,7 @@ window.addEventListener('keydown', (event) => {
             player.lastKey = 'd'
             break;
         case 'w':
-            player.velocity.y = -10
+            player.velocity.y = -20
             break
     }
     
@@ -149,7 +162,7 @@ window.addEventListener('keydown', (event) => {
             enemy.lastKey = 'ArrowRight'
             break;
         case 'ArrowUp':
-            enemy.velocity.y = -10
+            enemy.velocity.y = -20
             break
     }
 })
